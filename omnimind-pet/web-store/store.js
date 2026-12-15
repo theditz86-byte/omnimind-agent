@@ -492,7 +492,7 @@
             ${orders
               .map(
                 (o) => `
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(2,6,23,0.45);font-size:13px;">
+              <div class="order-row">
                 <div><strong>${o.skin_name}</strong> • Rp ${Number(o.total_pay_idr).toLocaleString("id-ID")} <span class="muted">(${o.id})</span></div>
                 <div>${badge(o.status)}</div>
               </div>`
@@ -504,6 +504,123 @@
     } catch (_) {
       box.innerHTML = "";
     }
+  }
+
+
+  // --- Interactive Hero Studio Controls (Mood + Stage Light/Dark) ---
+  const heroMoodWrap = document.getElementById("heroMoodPills");
+  if (heroMoodWrap) {
+    heroMoodWrap.querySelectorAll(".mood-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        heroMoodWrap.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mood = btn.dataset.mood || "idle";
+        if (heroPet) {
+          if (mood === "happy" && heroPet.triggerHappy) heroPet.triggerHappy(true);
+          else if (heroPet.setMood) heroPet.setMood(mood);
+        }
+      });
+    });
+  }
+
+  const btnStageTheme = document.getElementById("btnStageTheme");
+  const heroStageWrap = document.getElementById("heroStageWrap");
+  if (btnStageTheme && heroStageWrap) {
+    btnStageTheme.addEventListener("click", () => {
+      const isLight = heroStageWrap.classList.toggle("light-stage");
+      btnStageTheme.textContent = isLight ? "Latar Gelap" : "Latar Terang";
+    });
+  }
+
+  // --- Interactive 5-Step Install Walkthrough ---
+  const installStepsData = {
+    1: {
+      url: "Downloads / omnimind-pet-extension-live.zip",
+      html: `
+        <div class="sim-box">
+          <p class="sim-title">1. Ekstrak file ZIP ke folder biasa</p>
+          <p class="sim-desc">Klik kanan file hasil unduhan, lalu pilih <b>Extract All</b> (Windows) atau klik dua kali (Mac) sampai muncul folder bernama <code>omnimind-pet-extension</code>.</p>
+          <a href="/web-static/assets/omnimind-pet-extension.zip" download class="btn btn-primary btn-sm">Unduh File Ekstensi Sekarang</a>
+        </div>`,
+    },
+    2: {
+      url: "chrome://extensions",
+      html: `
+        <div class="sim-box">
+          <p class="sim-title">2. Buka alamat ekstensi Chrome</p>
+          <p class="sim-desc">Klik tombol <b>Salin Alamat</b> di bar atas, buka tab baru di Chrome / Edge / Brave, tekan <code>Ctrl + V</code> lalu tekan <b>Enter</b>.</p>
+          <div style="font-size:12.5px;color:var(--muted);">Karena aturan keamanan browser, halaman <code>chrome://extensions</code> harus dibuka manual di tab baru.</div>
+        </div>`,
+    },
+    3: {
+      url: "chrome://extensions",
+      html: `
+        <div class="sim-box">
+          <p class="sim-title">3. Aktifkan Developer Mode</p>
+          <p class="sim-desc">Cari saklar di pojok kanan atas halaman Extensions dan klik sampai menyala biru (coba klik saklar simulasi di bawah):</p>
+          <div class="sim-toggle-row">
+            <span>Developer mode</span>
+            <button type="button" id="simDevToggle" class="fake-switch on" aria-label="Simulasi Developer Mode"></button>
+          </div>
+        </div>`,
+    },
+    4: {
+      url: "chrome://extensions",
+      html: `
+        <div class="sim-box">
+          <p class="sim-title">4. Pilih folder hasil ekstrak</p>
+          <p class="sim-desc">Setelah Developer Mode aktif, muncul tombol <b>Load unpacked</b> di pojok kiri atas. Klik tombol itu lalu pilih folder <code>omnimind-pet-extension</code> (folder yang di dalamnya ada file <code>manifest.json</code>).</p>
+          <div style="display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:600;">
+            <span>📁 omnimind-pet-extension</span>
+            <span style="color:var(--emerald);">→ Select Folder</span>
+          </div>
+        </div>`,
+    },
+    5: {
+      url: "youtube.com / web.whatsapp.com",
+      html: `
+        <div class="sim-box">
+          <p class="sim-title">5. Pin ikon &amp; login sekali saja</p>
+          <p class="sim-desc">Klik ikon <b>Puzzle</b> di pojok kanan atas Chrome → klik ikon <b>Pin</b> di sebelah OmniMind Pet → klik ikonnya untuk Daftar atau Login. Setelah itu buka website apa saja, robot 3D kamu langsung muncul dan siap diajak ngobrol!</p>
+        </div>`,
+    },
+  };
+
+  function renderInstallStep(stepNum) {
+    const data = installStepsData[stepNum] || installStepsData[1];
+    const simBody = document.getElementById("installSimBody");
+    const simUrl = document.getElementById("simUrlText");
+    if (simUrl) simUrl.textContent = data.url;
+    if (simBody) {
+      simBody.innerHTML = data.html;
+      const sw = document.getElementById("simDevToggle");
+      if (sw) sw.addEventListener("click", () => sw.classList.toggle("on"));
+    }
+  }
+
+  const stepsWrap = document.getElementById("installSteps");
+  if (stepsWrap) {
+    stepsWrap.querySelectorAll(".step-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stepsWrap.querySelectorAll(".step-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderInstallStep(Number(btn.dataset.step));
+      });
+    });
+    renderInstallStep(1);
+  }
+
+  const btnCopyExtUrl = document.getElementById("btnCopyExtUrl");
+  if (btnCopyExtUrl) {
+    btnCopyExtUrl.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("chrome://extensions");
+        btnCopyExtUrl.textContent = "Tersalin!";
+        setTimeout(() => (btnCopyExtUrl.textContent = "Salin Alamat"), 1800);
+      } catch (_) {
+        btnCopyExtUrl.textContent = "chrome://extensions";
+      }
+    });
   }
 
   loadAll();

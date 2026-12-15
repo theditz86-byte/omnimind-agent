@@ -2,6 +2,43 @@
   const API_BASE = window.location.origin;
   let adminToken = sessionStorage.getItem("omnimind_admin_token") || "";
   let charactersCache = [];
+  let livePreviewPet = null;
+  const mountedAdminPets = [];
+
+  function disposeAdminPets() {
+    while (mountedAdminPets.length) {
+      const p = mountedAdminPets.pop();
+      try {
+        p && p.dispose && p.dispose();
+      } catch (_) {}
+    }
+  }
+
+  function mountAdminPet3D(stageEl, charObj, skinObj, size, mood) {
+    if (!stageEl) return null;
+    stageEl.innerHTML = "";
+    stageEl.style.width = `${size}px`;
+    stageEl.style.height = `${size}px`;
+    stageEl.style.margin = "0 auto";
+    if (window.OmniPet3D) {
+      const pet = window.OmniPet3D.create(stageEl, {
+        width: size,
+        height: size,
+        character: charObj,
+        skin: skinObj || null,
+        mood: mood || "idle",
+      });
+      stageEl.style.cursor = "pointer";
+      stageEl.onmouseenter = () => pet && pet.setHovered && pet.setHovered(true);
+      stageEl.onmouseleave = () => pet && pet.setHovered && pet.setHovered(false);
+      stageEl.onclick = () => pet && pet.triggerHappy && pet.triggerHappy(true);
+      return pet;
+    }
+    if (window.OmniMindRenderer) {
+      OmniMindRenderer.renderInto(stageEl, charObj, skinObj || null, { size, animation: mood || "idle", apiBase: API_BASE });
+    }
+    return null;
+  }
 
   const loginGate = document.getElementById("loginGate");
   const studioApp = document.getElementById("studioApp");
@@ -32,6 +69,7 @@
 
   function updateLiveCharacterPreview() {
     const mockChar = {
+      name: document.getElementById("chName").value || "Preview Bot",
       asset_url: document.getElementById("chAssetUrl").value || "",
       shape_config: {
         head_shape: document.getElementById("chHead").value,
@@ -43,12 +81,16 @@
         visor_color: "#0F172A",
       },
     };
-    OmniMindRenderer.renderInto(document.getElementById("charLiveStage"), mockChar, null, {
-      size: 148,
-      animation: document.getElementById("previewAnim").value,
-      expression: document.getElementById("previewExp").value,
-      apiBase: API_BASE,
-    });
+    const stage = document.getElementById("charLiveStage");
+    if (livePreviewPet) {
+      try {
+        livePreviewPet.dispose();
+      } catch (_) {}
+      livePreviewPet = null;
+    }
+    const animVal = document.getElementById("previewAnim").value;
+    const moodMap = { idle: "idle", thinking: "thinking", happy: "happy", sleeping: "sleep", levitate: "happy", hologram_pulse: "thinking", sparkle_spin: "happy" };
+    livePreviewPet = mountAdminPet3D(stage, mockChar, null, 200, moodMap[animVal] || "idle");
   }
 
   async function loadAllAdminData() {
@@ -139,6 +181,7 @@
     const skCharSelect = document.getElementById("skCharId");
     skCharSelect.innerHTML = charactersCache.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
 
+    disposeAdminPets();
     const chList = document.getElementById("charactersList");
     chList.innerHTML = "";
     for (const c of charactersCache) {
@@ -147,7 +190,8 @@
       const stage = document.createElement("div");
       stage.style.display = "flex";
       stage.style.justifyContent = "center";
-      OmniMindRenderer.renderInto(stage, c, null, { size: 72, animation: "idle", apiBase: API_BASE });
+      const chPet = mountAdminPet3D(stage, c, null, 128, "idle");
+      if (chPet) mountedAdminPets.push(chPet);
       card.appendChild(stage);
       card.insertAdjacentHTML(
         "beforeend",
@@ -188,7 +232,8 @@
       const stage = document.createElement("div");
       stage.style.display = "flex";
       stage.style.justifyContent = "center";
-      OmniMindRenderer.renderInto(stage, charMap[sk.character_id], sk, { size: 70, animation: "idle", apiBase: API_BASE });
+      const skPet = mountAdminPet3D(stage, charMap[sk.character_id], sk, 128, "idle");
+      if (skPet) mountedAdminPets.push(skPet);
       card.appendChild(stage);
       card.insertAdjacentHTML(
         "beforeend",

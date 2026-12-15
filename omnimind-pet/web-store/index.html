@@ -3,29 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniMind Pet — 3D AI Companion &amp; Skin Marketplace</title>
+  <title>OmniMind Pet — Robot 3D Interaktif untuk Chrome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/web-static/store.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>OmniMind <strong>Pet</strong></span>
+        <span class="brand-ver">v7.3</span>
       </a>
       <nav class="nav-links">
-        <a href="#marketplace">Marketplace Skin</a>
-        <a href="#keunggulan">Keunggulan</a>
+        <a href="#cara-pasang">Cara Pasang</a>
+        <a href="#marketplace">Katalog Skin</a>
         <a href="#koleksi" id="navKoleksi" class="hidden">Koleksi Saya</a>
+        <a href="#faq">Tanya Jawab</a>
         <a href="/admin" id="navAdmin" class="hidden">Admin Studio</a>
       </nav>
       <div class="nav-actions">
         <span id="userChip" class="user-chip hidden"></span>
-        <button id="btnOpenAuth" class="btn btn-primary btn-sm">Masuk / Daftar</button>
+        <a href="/web-static/assets/omnimind-pet-extension.zip" download class="btn btn-outline btn-sm nav-dl">Unduh Ekstensi</a>
+        <button id="btnOpenAuth" class="btn btn-primary btn-sm">Masuk</button>
         <button id="btnLogoutWeb" class="btn btn-ghost btn-sm hidden">Keluar</button>
       </div>
     </div>
@@ -35,29 +39,148 @@
   <section id="top" class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">✨ AI Companion 3D/4D untuk Chrome &amp; Web</div>
-        <h1>Asisten AI Pintar dengan Robot 3D Hidup di Layarmu</h1>
-        <p class="hero-desc">
-          Nikmati fitur AI penuh 100% gratis tanpa batas. Kustomisasi gaya robotmu dengan koleksi skin 3D eksklusif, aura cahaya samar 4D, dan jurus Ultimate sinematik — terikat permanen di akunmu.
-        </p>
-        <div class="hero-cta">
-          <a href="#marketplace" class="btn btn-primary btn-lg">Jelajahi Skin 3D</a>
-          <button id="btnHeroUltimate" class="btn btn-secondary btn-lg">⚡ Coba Jurus Ultimate</button>
+        <div class="spec-tag">
+          <span class="live-dot"></span>
+          <span>CHROME EXTENSION • WEBGL 3D REAL-TIME</span>
         </div>
-        <div class="hero-stats">
-          <div><strong>100% Gratis</strong><span>AI Chat Penuh</span></div>
-          <div><strong>Permanen</strong><span>Skin Terikat Akun</span></div>
-          <div><strong>Ultra HD 3D</strong><span>WebGL Hemat RAM</span></div>
+        <h1>Teman robot 3D yang hidup di setiap tab browser kamu.</h1>
+        <p class="hero-desc">
+          OmniMind Pet duduk di pojok layar Chrome untuk bantu ringkas halaman, jawab pertanyaan cepat, dan menemani kerja dengan animasi 3D penuh. Fitur chat AI-nya 100% gratis — kamu cuma bayar kalau mau koleksi skin 3D tambahan.
+        </p>
+
+        <div class="hero-cta">
+          <a href="/web-static/assets/omnimind-pet-extension.zip" download class="btn btn-primary btn-lg">
+            <span>Unduh Ekstensi Chrome</span>
+            <span class="btn-sub">ZIP • Gratis</span>
+          </a>
+          <a href="#cara-pasang" class="btn btn-outline btn-lg">Lihat Tutorial Pasang</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <strong>Gratis Selamanya</strong>
+            <span>Chat AI tanpa batas untuk akun Free</span>
+          </div>
+          <div class="meta-item">
+            <strong>Hemat RAM</strong>
+            <span>Otomatis tidur saat tab tidak dibuka</span>
+          </div>
+          <div class="meta-item">
+            <strong>Skin Permanen</strong>
+            <span>Sekali beli lewat QRIS, aktif di semua perangkat</span>
+          </div>
         </div>
       </div>
 
-      <div class="hero-stage-card">
-        <div id="heroPetStage" class="hero-pet-stage"></div>
-        <div class="hero-stage-caption">
-          <strong id="heroSkinName">Sakura Festival Kitsune</strong>
-          <span>Arahkan kursor atau klik robot untuk berinteraksi • Klik tombol di bawah untuk ganti preview</span>
+      <!-- INTERACTIVE 3D STUDIO VITRINE -->
+      <div class="vitrine-shell">
+        <div class="vitrine-topbar">
+          <div class="vitrine-label">
+            <span class="mono-tag">LIVE 3D PREVIEW</span>
+            <strong id="heroSkinName">Sakura Festival Kitsune</strong>
+          </div>
+          <div class="vitrine-toggles">
+            <button id="btnStageTheme" class="mini-btn" type="button" title="Ubah latar panggung 3D">Latar Terang</button>
+            <button id="btnHeroUltimate" class="mini-btn mini-btn-accent" type="button">Tes Ultimate</button>
+          </div>
         </div>
-        <div id="heroSwitcher" class="hero-switcher"></div>
+
+        <div id="heroStageWrap" class="vitrine-stage-wrap">
+          <div id="heroPetStage" class="hero-pet-stage"></div>
+          <div class="stage-hint">Klik robot atau arahkan kursor untuk berinteraksi</div>
+        </div>
+
+        <div class="vitrine-controls">
+          <div class="control-row">
+            <span class="ctrl-label">Ekspresi</span>
+            <div class="mood-pills" id="heroMoodPills">
+              <button type="button" class="mood-btn active" data-mood="idle">Santai</button>
+              <button type="button" class="mood-btn" data-mood="happy">Senang</button>
+              <button type="button" class="mood-btn" data-mood="thinking">Berpikir</button>
+              <button type="button" class="mood-btn" data-mood="sleep">Tidur</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="ctrl-label">Ganti Model</span>
+            <div id="heroSwitcher" class="hero-switcher"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE INSTALL TUTORIAL -->
+  <section id="cara-pasang" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="mono-tag">PANDUAN 1 MENIT</span>
+          <h2>Cara Pasang OmniMind di Chrome / Edge</h2>
+          <p class="muted">Tidak perlu instal aplikasi berat. Ikuti 5 langkah di bawah ini — klik tiap langkah untuk melihat contoh tampilannya.</p>
+        </div>
+        <a href="/web-static/assets/omnimind-pet-extension.zip" download class="btn btn-primary">Unduh File Ekstensi (v7.3)</a>
+      </div>
+
+      <div class="install-grid">
+        <!-- Left: Clickable Steps -->
+        <div class="install-steps" id="installSteps">
+          <button type="button" class="step-item active" data-step="1">
+            <span class="step-num">01</span>
+            <div class="step-text">
+              <strong>Unduh &amp; Ekstrak File ZIP</strong>
+              <span>Klik tombol Unduh Ekstensi, lalu klik kanan file ZIP dan pilih <b>Extract All</b> hingga muncul folder <code>omnimind-pet-extension</code>.</span>
+            </div>
+          </button>
+
+          <button type="button" class="step-item" data-step="2">
+            <span class="step-num">02</span>
+            <div class="step-text">
+              <strong>Buka Halaman Ekstensi Browser</strong>
+              <span>Buka tab baru di Chrome, Edge, atau Brave lalu tempel alamat <code>chrome://extensions</code> dan tekan Enter.</span>
+            </div>
+          </button>
+
+          <button type="button" class="step-item" data-step="3">
+            <span class="step-num">03</span>
+            <div class="step-text">
+              <strong>Nyalakan Developer Mode</strong>
+              <span>Di pojok kanan atas halaman Extensions, geser saklar <b>Developer mode</b> (Mode pengembang) hingga aktif berwarna biru.</span>
+            </div>
+          </button>
+
+          <button type="button" class="step-item" data-step="4">
+            <span class="step-num">04</span>
+            <div class="step-text">
+              <strong>Klik Load Unpacked</strong>
+              <span>Klik tombol <b>Load unpacked</b> di pojok kiri atas, lalu pilih folder <code>omnimind-pet-extension</code> hasil ekstrak tadi.</span>
+            </div>
+          </button>
+
+          <button type="button" class="step-item" data-step="5">
+            <span class="step-num">05</span>
+            <div class="step-text">
+              <strong>Pin Ikon &amp; Mulai Pakai</strong>
+              <span>Klik ikon Puzzle di pojok kanan atas Chrome, pin <b>OmniMind Pet</b>, lalu daftar/login. Robot langsung muncul di semua tab web!</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right: Interactive Visual Simulator -->
+        <div class="install-preview-card">
+          <div class="browser-chrome-bar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <div class="addr-pill">
+              <code id="simUrlText">chrome://extensions</code>
+              <button type="button" id="btnCopyExtUrl" class="copy-chip">Salin Alamat</button>
+            </div>
+          </div>
+
+          <div id="installSimBody" class="sim-body"></div>
+
+          <div class="install-note">
+            <strong>Penting:</strong> Jangan hapus folder <code>omnimind-pet-extension</code> setelah dipasang, karena Chrome membaca file ekstensi langsung dari folder tersebut.
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -67,13 +190,13 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">🛒 Official Skin Storefront</div>
-          <h2>Marketplace Skin 3D Eksklusif</h2>
-          <p class="muted">Semua skin di bawah adalah model 3D WebGL hidup — klik <strong>Coba Ultimate</strong> untuk menguji efek &amp; audio sebelum membeli.</p>
+          <span class="mono-tag">KOLEKSI 3D RESMI</span>
+          <h2>Katalog Skin &amp; Karakter</h2>
+          <p class="muted">Setiap kartu di bawah adalah model 3D langsung. Klik <strong>Tes Ultimate</strong> untuk melihat efek jurus sebelum beli lewat QRIS.</p>
         </div>
         <div class="filter-pills">
           <button class="pill active" data-filter="all">Semua</button>
-          <button class="pill" data-filter="limited">Limited Edition</button>
+          <button class="pill" data-filter="limited">Edisi Terbatas</button>
           <button class="pill" data-filter="free">Gratis</button>
         </div>
       </div>
@@ -84,13 +207,13 @@
   </section>
 
   <!-- MY COLLECTION SECTION (Visible when logged in) -->
-  <section id="koleksi" class="section hidden">
+  <section id="koleksi" class="section section-alt hidden">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">🎒 Inventaris Permanen</div>
+          <span class="mono-tag">INVENTARIS AKUN</span>
           <h2>Koleksi Skin Saya</h2>
-          <p class="muted">Skin yang kamu pakai di sini otomatis sinkron dengan Chrome Extension OmniMind Pet milikmu.</p>
+          <p class="muted">Skin yang kamu aktifkan di sini langsung tersinkronisasi ke Chrome Extension OmniMind Pet.</p>
         </div>
       </div>
       <div id="myOrdersBox" style="margin-bottom:20px;"></div>
@@ -98,39 +221,45 @@
     </div>
   </section>
 
-  <!-- FEATURES SECTION -->
-  <section id="keunggulan" class="section">
+  <!-- FAQ SECTION -->
+  <section id="faq" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow">🚀 Kenapa OmniMind Pet?</div>
-          <h2>Dirancang untuk Produktivitas &amp; Gaya</h2>
+          <span class="mono-tag">TANYA JAWAB</span>
+          <h2>Hal yang Sering Ditanyakan</h2>
         </div>
       </div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="f-icon">🧠</div>
-          <h3>AI Penuh untuk Semua</h3>
-          <p>Ringkas halaman web, ekstrak poin aksi, atau tanya apa saja langsung dari Floating Orb tanpa fitur AI yang dikunci.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon">✨</div>
-          <h3>Visual 4D &amp; Ultimate Unik</h3>
-          <p>Setiap skin memiliki detail 3D pahatan khusus, highlight Fresnel rim halus, aura cahaya samar, dan animasi Ultimate + SFX berbeda.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-icon">🔒</div>
-          <h3>Kepemilikan Permanen</h3>
-          <p>Skin yang kamu beli di website ini tersimpan permanen di akunmu dan langsung muncul di Chrome Extension pada perangkat mana pun.</p>
-        </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah OmniMind Pet benar-benar gratis dipakai?</summary>
+          <p>Ya. Kamu bisa daftar akun gratis dan memakai seluruh fitur asisten AI (chat, ringkas halaman web, tanya jawab) bersama karakter dasar <b>Omni Mini</b> tanpa batasan waktu. Pembayaran QRIS hanya untuk kamu yang ingin mengoleksi skin 3D tambahan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Browser apa saja yang mendukung ekstensi ini?</summary>
+          <p>Semua browser berbasis Chromium: <b>Google Chrome</b>, <b>Microsoft Edge</b>, <b>Brave</b>, <b>Opera</b>, dan <b>Vivaldi</b> di Windows maupun macOS.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana proses pembelian skin lewat QRIS?</summary>
+          <p>Pilih skin di katalog, login ke akunmu, lalu scan kode QRIS sesuai nominal + kode unik 3 digit dan unggah bukti transfer. Setelah diverifikasi oleh admin, skin langsung aktif permanen di website dan Chrome Extension kamu.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah robot 3D ini bikin laptop jadi berat atau boros baterai?</summary>
+          <p>Tidak. OmniMind Pet punya fitur <b>Auto-Hibernate</b>: begitu kamu pindah ke tab lain atau minimize browser, mesin 3D langsung berhenti otomatis dan baru menyala lagi saat tab dibuka.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 OmniMind Pet • 3D AI Companion System</span>
+      <div class="footer-brand">
+        <strong>OmniMind Pet</strong>
+        <span>• Robot 3D &amp; Asisten Browser</span>
+      </div>
       <div class="footer-links">
+        <a href="#cara-pasang">Cara Pasang</a>
+        <a href="#marketplace">Katalog Skin</a>
         <a href="/api/health" target="_blank">Status Server</a>
         <a href="/admin">Admin Studio</a>
       </div>
@@ -175,10 +304,10 @@
     <div class="modal-card" style="max-width:460px;max-height:92vh;overflow-y:auto;">
       <button id="btnCloseCheckout" class="modal-close" aria-label="Tutup">✕</button>
       <h3 style="margin:0 0 4px;">Pembayaran QRIS Resmi</h3>
-      <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Scan QRIS sesuai <strong>nominal + kode unik</strong>, lalu unggah bukti transfer agar Admin memverifikasi dan mengaktifkan skin permanenmu.</p>
+      <p class="muted" style="margin:0 0 12px;font-size:13px;">Scan QRIS sesuai <strong>nominal + kode unik</strong>, lalu unggah bukti transfer agar Admin memverifikasi dan mengaktifkan skin permanenmu.</p>
       <div id="checkoutSummary" class="checkout-summary"></div>
-      <div style="text-align:center;margin:10px 0 14px;">
-        <img id="qrisImg" src="/web-static/assets/qris-merchant.jpg" alt="QRIS Pembayaran OmniMind" style="width:100%;max-width:260px;border-radius:14px;border:1px solid rgba(148,163,184,0.3);background:#fff;" />
+      <div style="text-align:center;margin:12px 0 14px;">
+        <img id="qrisImg" src="/web-static/assets/qris-merchant.jpg" alt="QRIS Pembayaran OmniMind" style="width:100%;max-width:260px;border-radius:14px;border:1px solid var(--border);background:#fff;" />
       </div>
       <form id="qrisProofForm" class="form-stack">
         <label>
