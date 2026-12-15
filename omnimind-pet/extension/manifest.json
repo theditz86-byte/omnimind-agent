@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "OmniMind Pet — 3D Living AI Companion",
+  "version": "7.3.0",
+  "description": "Asisten AI Companion 3D WebGL hidup layaknya robot peliharaan, dengan pelacakan kursor, sayap 3D mengepak, dan koleksi skin modular.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "OmniMind Pet 3D",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "libs/three.min.js",
+        "shared/pet3d-engine.js",
+        "shared/robot-renderer.js",
+        "shared/ultimate-fx.js",
+        "content/floating-pet.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "onboarding/*",
+        "shared/*",
+        "libs/*",
+        "assets/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

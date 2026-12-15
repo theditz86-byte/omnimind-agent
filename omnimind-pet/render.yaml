@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: omnimind-pet-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: omnimind-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: AI_RATE_LIMIT_PER_MIN
+        value: "20"
+      - key: OMNIMIND_DB_PATH
+        value: /data/omnimind.db
+      - key: OMNIMIND_UPLOAD_DIR
+        value: /data/uploads

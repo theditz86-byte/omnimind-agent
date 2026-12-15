@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniMind Pet Dashboard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- LOADING / AUTH CHECK -->
+  <div id="view-loading" class="center-screen">
+    <div class="spinner"></div>
+    <p>Memeriksa sesi OmniMind...</p>
+  </div>
+
+  <!-- AUTH GATE (WHEN LOGGED OUT OR SESSION EXPIRED) -->
+  <div id="view-auth-gate" class="auth-gate hidden">
+    <div id="gateRobot"></div>
+    <h2>Sesi OmniMind Diperlukan</h2>
+    <p class="muted">Masuk untuk memulihkan robot, skin, dan preferensi kamu dari server.</p>
+    <div id="gateAlert" class="alert hidden"></div>
+    <form id="quickLoginForm" class="stack">
+      <input type="email" id="gateEmail" placeholder="Email akun OmniMind" required />
+      <input type="password" id="gatePassword" placeholder="Password" required />
+      <button type="submit" class="btn btn-primary">Masuk</button>
+    </form>
+    <button id="btnOpenOnboarding" class="btn btn-secondary" style="margin-top:8px;">
+      Buka Halaman Aktivasi / Pengguna Baru
+    </button>
+  </div>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="view-dashboard" class="dashboard hidden">
+    <header class="dash-header">
+      <div class="user-meta">
+        <span class="robot-title" id="dashNickname">Omni</span>
+        <span class="tier-badge" id="dashTierBadge">Free</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnAdminStudio" class="btn-chip admin hidden" title="Buka Admin Character Studio">
+          Admin Studio
+        </button>
+        <button id="btnDesktopMode" class="btn-chip" title="Tampilkan selalu di atas Desktop">🖥️ Desktop</button>
+        <button id="btnLogout" class="btn-chip" title="Keluar">Keluar</button>
+      </div>
+    </header>
+
+    <div id="dashAlert" class="alert hidden"></div>
+
+    <!-- ROBOT LIVE STAGE -->
+    <section class="robot-stage-card">
+      <div id="dashRobotStage"></div>
+      <div class="stage-info">
+        <div class="stage-char" id="dashCharName">Omni Mini</div>
+        <div class="stage-skin" id="dashSkinName">Classic Minimal White</div>
+        <div class="anim-bar">
+          <button class="anim-btn" data-anim="idle" data-exp="neutral">Idle</button>
+          <button class="anim-btn" data-anim="happy" data-exp="happy">Happy</button>
+          <button class="anim-btn" data-anim="dance" data-exp="excited">Dance</button>
+          <button class="anim-btn" data-anim="sparkle_spin" data-exp="happy">3D Spin</button>
+          <button class="anim-btn" data-anim="thinking" data-exp="thinking">Thinking</button>
+          <button class="anim-btn" data-anim="sleeping" data-exp="sleepy">Sleep</button>
+          <button class="anim-btn ult-btn" id="btnUltSkill" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border-color:rgba(255,255,255,0.45);">⚡ Ultimate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="chat">AI Chat</button>
+      <button class="tab" data-tab="collection">Koleksi</button>
+      <button class="tab" data-tab="marketplace">Marketplace</button>
+      <button class="tab" data-tab="settings">Pengaturan</button>
+    </nav>
+
+    <!-- TAB 1: FULL AI CHAT (UNRESTRICTED FOR FREE & PREMIUM) -->
+    <section id="tab-chat" class="tab-panel active">
+      <div id="chatMessages" class="chat-messages"></div>
+      <form id="chatForm" class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Tanya apa saja ke OmniMind..." autocomplete="off" required />
+        <button type="submit" class="btn-send">Kirim</button>
+      </form>
+    </section>
+
+    <!-- TAB 2: CHARACTER & SKIN COLLECTION -->
+    <section id="tab-collection" class="tab-panel">
+      <div id="collectionHint" class="mini-note"></div>
+      <div id="collectionGrid" class="catalog-grid"></div>
+    </section>
+
+    <!-- TAB 3: MARKETPLACE -->
+    <section id="tab-marketplace" class="tab-panel">
+      <div class="mini-note">
+        Pembelian skin bersifat kosmetik dan terikat permanen pada akun Anda (terpisah dari status langganan AI).
+      </div>
+      <div id="marketplaceGrid" class="catalog-grid"></div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & SUBSCRIPTION -->
+    <section id="tab-settings" class="tab-panel">
+      <form id="settingsForm" class="stack">
+        <label>
+          <span>Nama Panggilan Robot</span>
+          <input type="text" id="setNickname" maxlength="30" required />
+        </label>
+        <label>
+          <span>Ukuran Floating Robot (<span id="setSizeVal">76</span>px)</span>
+          <input type="range" id="setSize" min="48" max="140" value="76" />
+        </label>
+        <label>
+          <span>Posisi Floating di Layar</span>
+          <select id="setPosition">
+            <option value="bottom-right">Kanan Bawah</option>
+            <option value="bottom-left">Kiri Bawah</option>
+            <option value="top-right">Kanan Atas</option>
+            <option value="top-left">Kiri Atas</option>
+          </select>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="setFloating" />
+          <span>Aktifkan Floating Robot Mini</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+      </form>
+
+      <div class="plan-box" style="margin-bottom:12px;">
+        <div>
+          <strong>Server Cloud / Backend URL</strong>
+          <div class="muted-sm">Gunakan URL lokal atau URL server cloud (Render/Railway/VPS) Anda.</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <input type="url" id="setApiBase" placeholder="https://omnimind-pet-api.onrender.com" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.72);color:#f8fafc;font-size:12px;" />
+          <button type="button" id="btnTestServer" class="btn btn-secondary" style="white-space:nowrap;">Tes &amp; Simpan</button>
+        </div>
+        <div id="serverHealthLabel" class="muted-sm" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="plan-box">
+        <div>
+          <strong>Status Paket AI:</strong> <span id="planLabel">FREE</span>
+          <div class="muted-sm">Kepemilikan skin tidak pernah hilang saat paket AI berubah.</div>
+        </div>
+        <button id="btnTogglePlan" class="btn btn-secondary" style="margin-top:8px;">
+          Ubah Paket AI (Demo Entitlement Persistence)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/api.js"></script>
+  <script src="../libs/three.min.js"></script>
+  <script src="../shared/pet3d-engine.js"></script>
+  <script src="../shared/ultimate-fx.js"></script>
+  <script src="../shared/robot-renderer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

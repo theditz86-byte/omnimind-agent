@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniMind Admin Dashboard & Character Studio</title>
+  <link rel="stylesheet" href="/admin-static/studio.css" />
+</head>
+<body>
+  <!-- ADMIN LOGIN GATE -->
+  <section id="loginGate" class="login-gate">
+    <div class="login-card">
+      <div class="badge-admin">BACKEND RBAC PROTECTED</div>
+      <h1>OmniMind Admin & Character Studio</h1>
+      <p class="muted">
+        Masuk menggunakan akun Admin terverifikasi. Hak akses diverifikasi langsung oleh backend — tidak menggunakan parameter URL atau localStorage.
+      </p>
+      <div id="loginAlert" class="alert hidden"></div>
+      <form id="adminLoginForm" class="stack">
+        <label>
+          <span>Email Admin</span>
+          <input type="email" id="adminEmail" value="admin@omnimind.ai" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="adminPassword" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Masuk ke Admin Studio</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <div id="studioApp" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <strong>OmniMind Studio</strong>
+        <span>Admin Control Panel</span>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-section="overview">Ringkasan</button>
+        <button class="nav-item" data-section="characters">Character Studio</button>
+        <button class="nav-item" data-section="skins">Skin & Marketplace</button>
+        <button class="nav-item" data-section="orders">Verifikasi QRIS</button>
+        <button class="nav-item" data-section="users">Pengguna & Transaksi</button>
+        <button class="nav-item" data-section="audit">Audit Log</button>
+      </nav>
+      <div class="side-footer">
+        <div id="adminEmailDisplay" class="muted-sm"></div>
+        <button id="btnAdminLogout" class="btn btn-secondary btn-sm" style="margin-top:8px;">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="studioAlert" class="alert hidden"></div>
+
+      <!-- SECTION 1: OVERVIEW -->
+      <section id="sec-overview" class="panel active">
+        <h2>Ringkasan Ekosistem OmniMind</h2>
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </section>
+
+      <!-- SECTION 2: CHARACTER STUDIO -->
+      <section id="sec-characters" class="panel">
+        <h2>Character Studio — Desain & Publikasi Robot Modular</h2>
+        <div class="studio-split">
+          <form id="charForm" class="card stack">
+            <h3>Buat Karakter Robot Baru</h3>
+            <label>
+              <span>Nama Karakter</span>
+              <input type="text" id="chName" placeholder="Contoh: Lumina Bot" required />
+            </label>
+            <label>
+              <span>Deskripsi</span>
+              <input type="text" id="chDesc" placeholder="Deskripsi singkat karakter" />
+            </label>
+            <div class="grid-2">
+              <label>
+                <span>Bentuk Kepala</span>
+                <select id="chHead">
+                  <option value="rounded_pill">Rounded Pill (Minimalis)</option>
+                  <option value="hex_visor">Hex Visor (Mecha)</option>
+                  <option value="fox_ears">Fox Ears (Kitsune)</option>
+                </select>
+              </label>
+              <label>
+                <span>Antena / Telinga</span>
+                <select id="chAntenna">
+                  <option value="single_orb">Single Orb</option>
+                  <option value="twin_fins">Twin Fins</option>
+                  <option value="holo_ears">Holo Ears</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>
+                <span>Material</span>
+                <select id="chMaterial">
+                  <option value="matte">Matte Clean</option>
+                  <option value="metallic">Metallic</option>
+                  <option value="glass">Glass</option>
+                  <option value="neon">Neon Cyber</option>
+                </select>
+              </label>
+              <label>
+                <span>Tingkat Akses</span>
+                <select id="chTier">
+                  <option value="premium">Premium / Collectible</option>
+                  <option value="free">Free</option>
+                  <option value="admin_only">Admin Only (Testing)</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-3">
+              <label><span>Warna Utama</span><input type="color" id="chPrimary" value="#F8FAFC" /></label>
+              <label><span>Warna Sekunder</span><input type="color" id="chSecondary" value="#CBD5E1" /></label>
+              <label><span>Warna Aksen</span><input type="color" id="chAccent" value="#0EA5E9" /></label>
+            </div>
+            <label>
+              <span>Unggah Aset Modular Opsional (SVG/PNG/WebP)</span>
+              <input type="file" id="chAssetFile" accept=".svg,.png,.webp,.jpg,.jpeg" />
+              <input type="hidden" id="chAssetUrl" />
+              <span id="chAssetStatus" class="muted-sm"></span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chDefaultFree" />
+              <span>Tetapkan sebagai Karakter Default Free User</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Publikasikan Karakter Baru</button>
+          </form>
+
+          <!-- LIVE INTERACTIVE PREVIEW -->
+          <div class="card preview-card">
+            <h3>Live Preview Sebelum Publikasi</h3>
+            <div id="charLiveStage" class="live-stage"></div>
+            <div class="preview-controls">
+              <select id="previewAnim">
+                <option value="idle">Animasi: Idle</option>
+                <option value="thinking">Animasi: Thinking</option>
+                <option value="happy">Animasi: Happy</option>
+                <option value="sleeping">Animasi: Sleeping</option>
+                <option value="levitate">Animasi: Levitate (Premium)</option>
+                <option value="hologram_pulse">Animasi: Hologram Pulse</option>
+                <option value="sparkle_spin">Animasi: Sparkle Spin</option>
+              </select>
+              <select id="previewExp">
+                <option value="neutral">Ekspresi: Neutral</option>
+                <option value="happy">Ekspresi: Happy</option>
+                <option value="thinking">Ekspresi: Thinking</option>
+                <option value="sleepy">Ekspresi: Sleepy</option>
+                <option value="excited">Ekspresi: Excited</option>
+                <option value="wink">Ekspresi: Wink</option>
+                <option value="love">Ekspresi: Love</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px;">Daftar Karakter Terdaftar</h3>
+        <div id="charactersList" class="cards-grid"></div>
+      </section>
+
+      <!-- SECTION 3: SKIN & MARKETPLACE MANAGER -->
+      <section id="sec-skins" class="panel">
+        <h2>Pengelolaan Skin & Ketersediaan Marketplace</h2>
+        <form id="skinForm" class="card stack" style="max-width:720px;">
+          <h3>Tambahkan Skin Baru</h3>
+          <div class="grid-2">
+            <label>
+              <span>Karakter Induk</span>
+              <select id="skCharId" required></select>
+            </label>
+            <label>
+              <span>Nama Skin</span>
+              <input type="text" id="skName" placeholder="Contoh: Cyber Neon Gold" required />
+            </label>
+          </div>
+          <label>
+            <span>Deskripsi Skin</span>
+            <input type="text" id="skDesc" placeholder="Deskripsi kostum, aksesori, atau efek visual" />
+          </label>
+          <div class="grid-3">
+            <label>
+              <span>Kategori</span>
+              <select id="skCategory">
+                <option value="standard">Standard</option>
+                <option value="costume">Costume</option>
+                <option value="accessory">Accessory</option>
+                <option value="effect">Visual Effect</option>
+                <option value="limited_event">Limited Event</option>
+              </select>
+            </label>
+            <label>
+              <span>Harga (IDR)</span>
+              <input type="number" id="skPrice" min="0" value="39000" />
+            </label>
+            <label>
+              <span>Efek Visual</span>
+              <select id="skEffect">
+                <option value="none">Tanpa Efek</option>
+                <option value="soft_glow">Soft Glow</option>
+                <option value="quantum_aura">Quantum Aura</option>
+                <option value="sakura_petals">Sakura Petals</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-3">
+            <label>
+              <span>Aksesori</span>
+              <select id="skAccessory">
+                <option value="none">Tanpa Aksesori</option>
+                <option value="cyber_halo">Cyber Halo</option>
+                <option value="gold_crown">Gold Crown</option>
+                <option value="sakura_bow">Sakura Bow</option>
+              </select>
+            </label>
+            <label><span>Warna Utama</span><input type="color" id="skPrimary" value="#0F172A" /></label>
+            <label><span>Warna Aksen</span><input type="color" id="skAccent" value="#F59E0B" /></label>
+          </div>
+          <div class="grid-3">
+            <label class="checkbox-row"><input type="checkbox" id="skIsFree" /><span>Skin Gratis</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="skIsLtd" /><span>Limited Edition</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="skMarket" checked /><span>Tampil di Marketplace</span></label>
+          </div>
+          <div class="grid-2">
+            <label><span>Event Tag (jika Limited)</span><input type="text" id="skEventTag" placeholder="EVENT_2026" /></label>
+            <label><span>Batas Stok (jika Limited)</span><input type="number" id="skStock" min="1" placeholder="50" /></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan & Publikasikan Skin</button>
+        </form>
+
+        <h3 style="margin-top:22px;">Katalog Seluruh Skin</h3>
+        <div id="skinsList" class="cards-grid"></div>
+      </section>
+
+      <!-- SECTION 4: USERS & TRANSACTIONS -->
+      <section id="sec-orders" class="panel">
+        <h2>Verifikasi Pembayaran QRIS (GALERY ESHAL, FLORIST)</h2>
+        <p class="muted" style="margin-bottom:14px;">Cocokkan nominal + kode unik pada mutasi GoPay Merchant sebelum menekan Setujui. Skin hanya aktif permanen setelah Anda setujui.</p>
+        <div id="qrisOrdersList" class="stack"></div>
+      </section>
+
+      <section id="sec-users" class="panel">
+        <h2>Pengguna, Koleksi Skin & Transaksi</h2>
+        <h3>Daftar Pengguna</h3>
+        <div class="table-wrap"><table id="usersTable"></table></div>
+        <h3 style="margin-top:22px;">Riwayat Transaksi Marketplace</h3>
+        <div class="table-wrap"><table id="txTable"></table></div>
+      </section>
+
+      <!-- SECTION 5: AUDIT LOGS -->
+      <section id="sec-audit" class="panel">
+        <h2>Audit Log Aktivitas Admin & Perubahan Status Akun</h2>
+        <h3>Admin Audit Log</h3>
+        <div class="table-wrap"><table id="auditTable"></table></div>
+        <h3 style="margin-top:22px;">Log Perubahan Status Akun</h3>
+        <div class="table-wrap"><table id="statusLogTable"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared-static/robot-renderer.js"></script>
+  <script src="/admin-static/studio.js"></script>
+</body>
+</html>

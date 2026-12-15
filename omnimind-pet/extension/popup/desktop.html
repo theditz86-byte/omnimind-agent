@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniMind Desktop Pet 3D</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), transparent 62%),
+        var(--bg);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 12px;
+    }
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pip-btn {
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(99, 102, 241, 0.35));
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pip-btn:hover { filter: brightness(1.15); }
+
+    #deskStage {
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .banner {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 15, 30, 0.94);
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .banner.show { opacity: 1; }
+
+    .controls {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn.ult {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .hint {
+      font-size: 10px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title" id="deskTitle">Omni • Desktop 3D</div>
+    <button class="pip-btn" id="btnAlwaysOnTop">📌 Always-on-Top</button>
+  </div>
+
+  <div id="deskStage">
+    <div class="banner" id="deskBanner"></div>
+    <div id="deskCanvasHost" style="width:196px;height:196px;"></div>
+  </div>
+
+  <div style="width:100%;">
+    <div class="controls">
+      <button class="btn ult" id="btnDeskUlt">⚡ Ultimate</button>
+      <button class="btn" id="btnDeskElus">💖 Elus</button>
+    </div>
+    <div class="hint" id="deskHint">Klik "Always-on-Top" agar Omni tetap tampil di atas Desktop & aplikasi lain.</div>
+  </div>
+
+  <script src="../libs/three.min.js"></script>
+  <script src="../shared/pet3d-engine.js"></script>
+  <script src="../shared/ultimate-fx.js"></script>
+  <script src="desktop.js"></script>
+</body>
+</html>

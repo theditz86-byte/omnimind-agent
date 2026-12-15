@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniMind Pet — 3D AI Companion &amp; Skin Marketplace</title>
+  <link rel="stylesheet" href="/web-static/store.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>OmniMind <strong>Pet</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#marketplace">Marketplace Skin</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#koleksi" id="navKoleksi" class="hidden">Koleksi Saya</a>
+        <a href="/admin" id="navAdmin" class="hidden">Admin Studio</a>
+      </nav>
+      <div class="nav-actions">
+        <span id="userChip" class="user-chip hidden"></span>
+        <button id="btnOpenAuth" class="btn btn-primary btn-sm">Masuk / Daftar</button>
+        <button id="btnLogoutWeb" class="btn btn-ghost btn-sm hidden">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">✨ AI Companion 3D/4D untuk Chrome &amp; Web</div>
+        <h1>Asisten AI Pintar dengan Robot 3D Hidup di Layarmu</h1>
+        <p class="hero-desc">
+          Nikmati fitur AI penuh 100% gratis tanpa batas. Kustomisasi gaya robotmu dengan koleksi skin 3D eksklusif, aura cahaya samar 4D, dan jurus Ultimate sinematik — terikat permanen di akunmu.
+        </p>
+        <div class="hero-cta">
+          <a href="#marketplace" class="btn btn-primary btn-lg">Jelajahi Skin 3D</a>
+          <button id="btnHeroUltimate" class="btn btn-secondary btn-lg">⚡ Coba Jurus Ultimate</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>100% Gratis</strong><span>AI Chat Penuh</span></div>
+          <div><strong>Permanen</strong><span>Skin Terikat Akun</span></div>
+          <div><strong>Ultra HD 3D</strong><span>WebGL Hemat RAM</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage-card">
+        <div id="heroPetStage" class="hero-pet-stage"></div>
+        <div class="hero-stage-caption">
+          <strong id="heroSkinName">Sakura Festival Kitsune</strong>
+          <span>Arahkan kursor atau klik robot untuk berinteraksi • Klik tombol di bawah untuk ganti preview</span>
+        </div>
+        <div id="heroSwitcher" class="hero-switcher"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE SECTION -->
+  <section id="marketplace" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">🛒 Official Skin Storefront</div>
+          <h2>Marketplace Skin 3D Eksklusif</h2>
+          <p class="muted">Semua skin di bawah adalah model 3D WebGL hidup — klik <strong>Coba Ultimate</strong> untuk menguji efek &amp; audio sebelum membeli.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Semua</button>
+          <button class="pill" data-filter="limited">Limited Edition</button>
+          <button class="pill" data-filter="free">Gratis</button>
+        </div>
+      </div>
+
+      <div id="storeNotice" class="notice hidden"></div>
+      <div id="marketGrid" class="market-grid"></div>
+    </div>
+  </section>
+
+  <!-- MY COLLECTION SECTION (Visible when logged in) -->
+  <section id="koleksi" class="section hidden">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">🎒 Inventaris Permanen</div>
+          <h2>Koleksi Skin Saya</h2>
+          <p class="muted">Skin yang kamu pakai di sini otomatis sinkron dengan Chrome Extension OmniMind Pet milikmu.</p>
+        </div>
+      </div>
+      <div id="myOrdersBox" style="margin-bottom:20px;"></div>
+      <div id="collectionGrid" class="market-grid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="keunggulan" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">🚀 Kenapa OmniMind Pet?</div>
+          <h2>Dirancang untuk Produktivitas &amp; Gaya</h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon">🧠</div>
+          <h3>AI Penuh untuk Semua</h3>
+          <p>Ringkas halaman web, ekstrak poin aksi, atau tanya apa saja langsung dari Floating Orb tanpa fitur AI yang dikunci.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">✨</div>
+          <h3>Visual 4D &amp; Ultimate Unik</h3>
+          <p>Setiap skin memiliki detail 3D pahatan khusus, highlight Fresnel rim halus, aura cahaya samar, dan animasi Ultimate + SFX berbeda.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🔒</div>
+          <h3>Kepemilikan Permanen</h3>
+          <p>Skin yang kamu beli di website ini tersimpan permanen di akunmu dan langsung muncul di Chrome Extension pada perangkat mana pun.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 OmniMind Pet • 3D AI Companion System</span>
+      <div class="footer-links">
+        <a href="/api/health" target="_blank">Status Server</a>
+        <a href="/admin">Admin Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (Login / Register / Verify) -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-card">
+      <button id="btnCloseAuth" class="modal-close" aria-label="Tutup">✕</button>
+      <div class="modal-tabs">
+        <button class="m-tab active" data-mtab="login">Masuk</button>
+        <button class="m-tab" data-mtab="register">Daftar Baru</button>
+      </div>
+      <div id="authAlert" class="notice hidden"></div>
+
+      <form id="webLoginForm" class="form-stack">
+        <label><span>Email</span><input type="email" id="wLoginEmail" placeholder="nama@email.com" required /></label>
+        <label><span>Password</span><input type="password" id="wLoginPass" placeholder="••••••••" required /></label>
+        <button type="submit" class="btn btn-primary">Masuk ke Akun OmniMind</button>
+      </form>
+
+      <form id="webRegForm" class="form-stack hidden">
+        <label><span>Nama Lengkap</span><input type="text" id="wRegName" placeholder="Nama kamu" required /></label>
+        <label><span>Email</span><input type="email" id="wRegEmail" placeholder="nama@email.com" required /></label>
+        <label><span>Password (min. 6 karakter)</span><input type="password" id="wRegPass" minlength="6" placeholder="••••••••" required /></label>
+        <button type="submit" class="btn btn-primary">Daftar &amp; Dapatkan Kode Verifikasi</button>
+      </form>
+
+      <form id="webVerifyForm" class="form-stack hidden">
+        <div id="wVerifyHint" class="notice success"></div>
+        <label><span>Kode Verifikasi 6 Digit</span><input type="text" id="wVerifyCode" maxlength="6" placeholder="123456" required /></label>
+        <button type="submit" class="btn btn-primary">Verifikasi &amp; Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL (STRICT QRIS + UPLOAD BUKTI) -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-backdrop" id="checkoutBackdrop"></div>
+    <div class="modal-card" style="max-width:460px;max-height:92vh;overflow-y:auto;">
+      <button id="btnCloseCheckout" class="modal-close" aria-label="Tutup">✕</button>
+      <h3 style="margin:0 0 4px;">Pembayaran QRIS Resmi</h3>
+      <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Scan QRIS sesuai <strong>nominal + kode unik</strong>, lalu unggah bukti transfer agar Admin memverifikasi dan mengaktifkan skin permanenmu.</p>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <div style="text-align:center;margin:10px 0 14px;">
+        <img id="qrisImg" src="/web-static/assets/qris-merchant.jpg" alt="QRIS Pembayaran OmniMind" style="width:100%;max-width:260px;border-radius:14px;border:1px solid rgba(148,163,184,0.3);background:#fff;" />
+      </div>
+      <form id="qrisProofForm" class="form-stack">
+        <label>
+          <span>Nama Pengirim (sesuai e-Wallet / Bank)</span>
+          <input type="text" id="payerName" placeholder="Contoh: Budi Santoso" required />
+        </label>
+        <label>
+          <span>Upload Bukti Transfer QRIS (JPG / PNG)</span>
+          <input type="file" id="proofFile" accept=".jpg,.jpeg,.png,.webp" required />
+        </label>
+        <label>
+          <span>Catatan Opsional</span>
+          <input type="text" id="payerNote" placeholder="Contoh: Transfer via GoPay jam 12:45" />
+        </label>
+        <div id="checkoutAlert" class="notice hidden"></div>
+        <button type="submit" id="btnConfirmBuy" class="btn btn-primary" style="width:100%;">Kirim Bukti Pembayaran QRIS</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/libs-static/three.min.js"></script>
+  <script src="/shared-static/pet3d-engine.js"></script>
+  <script src="/shared-static/ultimate-fx.js"></script>
+  <script src="/web-static/store.js"></script>
+</body>
+</html>

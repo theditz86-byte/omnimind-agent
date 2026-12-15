@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniMind AI — Meet Your AI Companion</title>
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="7" fill="#0F172A"/>
+            <circle cx="9.5" cy="12" r="2.2" fill="#38BDF8"/>
+            <circle cx="14.5" cy="12" r="2.2" fill="#38BDF8"/>
+            <circle cx="12" cy="2.5" r="1.8" fill="#0EA5E9"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">OmniMind AI</span>
+          <span class="brand-sub">Companion System</span>
+        </div>
+      </div>
+
+      <select id="langSelect" class="lang-select" aria-label="Pilih Bahasa">
+        <option value="id">ID — Bahasa Indonesia</option>
+        <option value="en">EN — English</option>
+      </select>
+    </header>
+
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- STEP 0: WELCOME / FIRST-TIME ACTIVATION -->
+    <section id="step-welcome" class="card step active">
+      <div class="hero-stage">
+        <div id="welcomeRobot"></div>
+        <div class="speech-bubble" id="welcomeGreeting">
+          "Halo! Senang bertemu denganmu. Aku OmniMind, asisten AI yang siap menemanimu melakukan banyak hal."
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">Meet Your AI Companion</h1>
+      <p class="hero-desc" id="heroDesc">
+        Asisten AI cerdas dengan robot pendamping interaktif. Mulai gratis dengan AI penuh tanpa batas fungsi inti, atau pulihkan akun serta koleksi skin yang sudah kamu miliki.
+      </p>
+
+      <div class="cta-stack">
+        <button id="btnNewUser" class="btn btn-primary">Saya Pengguna Baru</button>
+        <button id="btnExistingUser" class="btn btn-secondary">Saya Sudah Punya Akun</button>
+      </div>
+    </section>
+
+    <!-- FLOW 1: NEW USER REGISTRATION -->
+    <section id="step-register" class="card step">
+      <div class="step-meta">Langkah 1 dari 5 • Pengguna Baru</div>
+      <h2>Buat Akun OmniMind</h2>
+      <p class="muted">Akun ini menyimpan pengaturan robot, percakapan, dan kepemilikan skin secara permanen di semua perangkat.</p>
+
+      <form id="registerForm" class="form-stack">
+        <label>
+          <span>Nama Lengkap</span>
+          <input type="text" id="regName" placeholder="Contoh: Budi Santoso" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="regEmail" placeholder="nama@email.com" required />
+        </label>
+        <label>
+          <span>Password (min. 6 karakter)</span>
+          <input type="password" id="regPassword" minlength="6" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Daftar & Kirim Kode Verifikasi</button>
+      </form>
+      <button class="btn-link back-welcome">← Kembali ke Halaman Awal</button>
+    </section>
+
+    <!-- FLOW 1: ACCOUNT VERIFICATION -->
+    <section id="step-verify" class="card step">
+      <div class="step-meta">Langkah 2 dari 5 • Verifikasi Akun</div>
+      <h2>Verifikasi Email Kamu</h2>
+      <p class="muted">Masukkan kode verifikasi 6 digit untuk mengaktifkan akun <strong id="verifyEmailLabel"></strong>.</p>
+      <div id="devCodeHint" class="hint-box hidden"></div>
+
+      <form id="verifyForm" class="form-stack">
+        <label>
+          <span>Kode Verifikasi (6 Digit)</span>
+          <input type="text" id="verifyCode" maxlength="6" placeholder="123456" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Verifikasi Akun</button>
+      </form>
+    </section>
+
+    <!-- FLOW 1: FEATURE INTRO + DEFAULT FREE ROBOT + NICKNAME + BASIC SETTINGS -->
+    <section id="step-customize" class="card step">
+      <div class="step-meta">Langkah 3 & 4 dari 5 • Kenalan dengan Robot Free Kamu</div>
+      <div class="mini-stage">
+        <div id="freeRobotStage"></div>
+        <div class="feature-pills">
+          <span class="pill">AI Penuh Gratis</span>
+          <span class="pill">Floating Robot Mini</span>
+          <span class="pill">4 Animasi Dasar</span>
+        </div>
+      </div>
+
+      <h2>Atur Robot Default Kamu</h2>
+      <p class="muted">Kamu mendapatkan <strong>Omni Mini</strong> gratis dengan seluruh kemampuan AI utama aktif sepenuhnya.</p>
+
+      <form id="customizeForm" class="form-stack">
+        <label>
+          <span>Nama Panggilan Robot</span>
+          <input type="text" id="obNickname" value="Omni" maxlength="30" required />
+        </label>
+        <div class="row-2">
+          <label>
+            <span>Ukuran Floating (<span id="obSizeVal">76</span>px)</span>
+            <input type="range" id="obSize" min="48" max="120" value="76" />
+          </label>
+          <label>
+            <span>Posisi di Layar</span>
+            <select id="obPosition">
+              <option value="bottom-right">Kanan Bawah</option>
+              <option value="bottom-left">Kiri Bawah</option>
+              <option value="top-right">Kanan Atas</option>
+              <option value="top-left">Kiri Atas</option>
+            </select>
+          </label>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="obFloating" checked />
+          <span>Tampilkan Floating Robot Mini di halaman web</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Lanjutkan</button>
+      </form>
+    </section>
+
+    <!-- FLOW 1: OPTIONAL MARKETPLACE INTRO (NON-PUSHY) -->
+    <section id="step-market-intro" class="card step">
+      <div class="step-meta">Langkah 5 dari 5 • Opsional</div>
+      <h2>Koleksi Skin Kosmetik Opsional</h2>
+      <p class="muted">
+        Kamu selalu bisa memakai OmniMind sepenuhnya gratis. Jika suatu saat ingin mengganti gaya, kostum, efek aura, atau karakter edisi terbatas, semuanya tersedia opsional di Marketplace dan terikat permanen pada akunmu.
+      </p>
+
+      <div id="marketPreviewGrid" class="preview-grid"></div>
+
+      <div class="cta-stack">
+        <button id="btnFinishOnboarding" class="btn btn-primary">Lewati & Masuk ke Dashboard Utama</button>
+      </div>
+    </section>
+
+    <!-- FLOW 2: EXISTING USER LOGIN -->
+    <section id="step-login" class="card step">
+      <div class="step-meta">Pengguna Lama • Pemulihan Akun Otomatis</div>
+      <h2>Masuk ke Akun OmniMind</h2>
+      <p class="muted">Karakter terakhir, seluruh skin yang dimiliki, pengaturan, dan hak akses akan dipulihkan otomatis dari server.</p>
+
+      <form id="loginForm" class="form-stack">
+        <label>
+          <span>Email</span>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Masuk & Pulihkan Koleksi</button>
+      </form>
+
+      <div class="links-row">
+        <button id="btnForgot" class="btn-link">Lupa Password?</button>
+        <button class="btn-link back-welcome">← Kembali</button>
+      </div>
+    </section>
+
+    <!-- FLOW 2: PASSWORD RECOVERY -->
+    <section id="step-forgot" class="card step">
+      <div class="step-meta">Pemulihan Akun</div>
+      <h2>Reset Password</h2>
+      <p class="muted">Masukkan email akun OmniMind untuk menerima kode pemulihan password.</p>
+
+      <form id="forgotRequestForm" class="form-stack">
+        <label>
+          <span>Email Terdaftar</span>
+          <input type="email" id="forgotEmail" placeholder="nama@email.com" required />
+        </label>
+        <button type="submit" class="btn btn-secondary">Kirim Kode Pemulihan</button>
+      </form>
+
+      <div id="devResetHint" class="hint-box hidden"></div>
+
+      <form id="resetConfirmForm" class="form-stack hidden" style="margin-top:14px;">
+        <label>
+          <span>Kode Pemulihan (6 Digit)</span>
+          <input type="text" id="resetCode" maxlength="6" required />
+        </label>
+        <label>
+          <span>Password Baru (min. 6 karakter)</span>
+          <input type="password" id="resetNewPassword" minlength="6" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Simpan Password Baru</button>
+      </form>
+
+      <button id="btnBackLogin" class="btn-link">← Kembali ke Login</button>
+    </section>
+  </main>
+
+  <script src="../shared/api.js"></script>
+  <script src="../libs/three.min.js"></script>
+  <script src="../shared/pet3d-engine.js"></script>
+  <script src="../shared/robot-renderer.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>
